@@ -1,0 +1,795 @@
+/* =========================================
+   GLOWUP - BEAUTY & SKINCARE LANDING PAGE
+   HTML5 + CSS3 only (no JavaScript)
+========================================= */
+
+/* 1. RESET AND GLOBAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #443b39;
+    background-color: #fffdfb;
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+:root {
+    --pink: #c87983;
+    --pink-dark: #a95e69;
+    --pink-light: #f8e9e8;
+    --cream: #fff8f3;
+    --beige: #ead8ca;
+    --text: #443b39;
+    --muted: #786d69;
+    --white: #ffffff;
+}
+
+/* 2. NAVIGATION BAR */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 253, 251, 0.97);
+    border-bottom: 1px solid #f1e8e3;
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    flex-shrink: 0;
+    color: var(--text);
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 26px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.footer-column a:hover {
+    color: var(--pink-dark);
+}
+
+.nav-cta,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-cta {
+    flex-shrink: 0;
+    padding: 10px 21px;
+    color: var(--white);
+    background: var(--pink);
+    font-size: 14px;
+}
+
+.nav-cta:hover,
+.button-primary:hover {
+    background: var(--pink-dark);
+    transform: translateY(-2px);
+}
+
+/* 3. HERO SECTION */
+.hero {
+    overflow: hidden;
+    padding: 76px 0 84px;
+    background: linear-gradient(115deg, #fffaf6 0%, #f9ece9 100%);
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.92fr;
+    align-items: center;
+    gap: 64px;
+}
+
+.eyebrow {
+    margin-bottom: 15px;
+    color: var(--pink-dark);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+}
+
+.hero h1 {
+    margin-bottom: 20px;
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(46px, 6vw, 72px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -2px;
+}
+
+.hero h1 span,
+.about-copy h2 span,
+.section-heading h2 span,
+.final-cta h2 span {
+    color: var(--pink);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 500px;
+    margin-bottom: 29px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 23px;
+}
+
+.button {
+    min-height: 48px;
+    padding: 12px 24px;
+    font-size: 14px;
+}
+
+.button-primary {
+    color: var(--white);
+    background: var(--pink);
+}
+
+.text-link {
+    color: var(--pink-dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.text-link span {
+    margin-left: 5px;
+}
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 36px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.note-star {
+    color: var(--pink);
+    font-size: 19px;
+}
+
+.hero-visual {
+    position: relative;
+    min-width: 0;
+    min-height: 440px;
+    border-radius: 48% 48% 16px 16px;
+    background: var(--beige);
+}
+
+.hero-visual > img {
+    height: 440px;
+    border-radius: 48% 48% 16px 16px;
+    object-fit: cover;
+}
+
+.image-label {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 19px;
+    border-radius: 12px;
+    background: rgba(255, 253, 251, 0.94);
+    box-shadow: 0 8px 25px rgba(70, 48, 43, 0.1);
+}
+
+.label-small {
+    color: var(--pink-dark);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.image-label strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+}
+
+.floating-seal {
+    position: absolute;
+    top: 25px;
+    left: -25px;
+    display: flex;
+    width: 94px;
+    height: 94px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--pink);
+    border-radius: 50%;
+    color: var(--pink-dark);
+    background: var(--cream);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.floating-seal strong {
+    font-size: 25px;
+    line-height: 1.1;
+}
+
+/* 4. PROMISE STRIP */
+.promise-strip {
+    padding: 19px 0;
+    color: #775c58;
+    background: #f2dfdc;
+}
+
+.promise-items {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* 5. COMMON SECTION STYLES */
+.section {
+    padding: 92px 0;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading h2,
+.about-copy h2 {
+    margin-bottom: 15px;
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.section-heading > p:last-child,
+.about-copy > p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* 6. ABOUT SECTION */
+.about-section {
+    background: var(--white);
+}
+
+.about-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1fr;
+    align-items: center;
+    gap: 75px;
+}
+
+.about-image {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 180px 180px 14px 14px;
+    background: var(--pink-light);
+}
+
+.about-image img {
+    height: 470px;
+    object-fit: cover;
+}
+
+.about-copy h2 {
+    max-width: 470px;
+    margin-bottom: 20px;
+}
+
+.about-copy > p:not(.eyebrow) {
+    margin-bottom: 15px;
+}
+
+.about-copy .text-link {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* 7. PRODUCT SECTION */
+.products-section {
+    background: var(--cream);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #f0e4df;
+    border-radius: 14px;
+    background: var(--white);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(83, 54, 49, 0.09);
+}
+
+.product-image {
+    position: relative;
+    overflow: hidden;
+    background: var(--pink-light);
+}
+
+.product-image img {
+    height: 270px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.04);
+}
+
+.product-number {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    display: grid;
+    width: 35px;
+    height: 35px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--pink-dark);
+    background: var(--white);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.product-info {
+    padding: 23px;
+}
+
+.product-type {
+    margin-bottom: 6px;
+    color: var(--pink-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.product-info h3 {
+    margin-bottom: 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.product-info > p:not(.product-type) {
+    min-height: 52px;
+    margin-bottom: 17px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.product-link {
+    color: var(--pink-dark);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.disclaimer {
+    margin-top: 22px;
+    color: #8a7d78;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* 8. BENEFITS SECTION */
+.benefits-section {
+    background: var(--white);
+}
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.benefit-card {
+    padding: 31px 25px;
+    border: 1px solid #f0e4df;
+    border-radius: 14px;
+    background: #fffaf8;
+    text-align: center;
+}
+
+.benefit-icon {
+    display: grid;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 17px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--pink-dark);
+    background: var(--pink-light);
+    font-size: 26px;
+}
+
+.benefit-card h3 {
+    margin-bottom: 9px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+}
+
+.benefit-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* 9. REVIEWS SECTION */
+.reviews-section {
+    background: #f9efec;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.review-card {
+    padding: 30px;
+    border-radius: 14px;
+    background: var(--white);
+}
+
+.review-stars {
+    margin-bottom: 13px;
+    color: #c58b54;
+    letter-spacing: 3px;
+}
+
+.review-card > p {
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.review-card footer {
+    color: var(--pink-dark);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* 10. FINAL CALL TO ACTION */
+.final-cta {
+    padding: 75px 0;
+    color: var(--white);
+    background: #9f626b;
+    text-align: center;
+}
+
+.final-cta .eyebrow {
+    color: #ffe7e4;
+}
+
+.final-cta h2 {
+    margin-bottom: 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(34px, 5vw, 49px);
+    font-weight: 500;
+}
+
+.final-cta h2 span {
+    color: #ffe3df;
+}
+
+.final-cta-content > p:not(.eyebrow) {
+    margin-bottom: 25px;
+    color: #f9e9e6;
+    font-size: 15px;
+}
+
+.button-light {
+    color: var(--pink-dark);
+    background: var(--white);
+}
+
+.button-light:hover {
+    background: #f8e9e8;
+    transform: translateY(-2px);
+}
+
+/* 11. FOOTER */
+.site-footer {
+    padding-top: 55px;
+    color: #f8eeeb;
+    background: #443b39;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr 0.8fr;
+    gap: 35px;
+    padding-bottom: 42px;
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: var(--white);
+}
+
+.footer-brand p {
+    max-width: 260px;
+    color: #d4c5c0;
+    font-size: 13px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.footer-column h3 {
+    margin-bottom: 8px;
+    color: var(--white);
+    font-size: 14px;
+}
+
+.footer-column a,
+.footer-column span {
+    color: #d4c5c0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 17px;
+    padding-bottom: 17px;
+    border-top: 1px solid #665a56;
+    color: #d4c5c0;
+    font-size: 11px;
+}
+
+/* 12. TABLET RESPONSIVENESS */
+@media (max-width: 900px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-top: 13px;
+        padding-bottom: 13px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero-layout {
+        gap: 35px;
+    }
+
+    .hero-visual,
+    .hero-visual > img {
+        min-height: 380px;
+        height: 380px;
+    }
+
+    .about-layout {
+        gap: 40px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 13. MOBILE RESPONSIVENESS */
+@media (max-width: 650px) {
+    .container {
+        width: min(100% - 32px, 520px);
+    }
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .nav-links {
+        width: 100%;
+        gap: 9px 17px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 55px 0 60px;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .hero-copy {
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-inline: auto;
+        font-size: 15px;
+    }
+
+    .hero-actions,
+    .hero-note {
+        justify-content: center;
+    }
+
+    .hero-note {
+        font-size: 11px;
+    }
+
+    .hero-visual,
+    .hero-visual > img {
+        min-height: 330px;
+        height: 330px;
+    }
+
+    .floating-seal {
+        left: 8px;
+        width: 78px;
+        height: 78px;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .about-image img {
+        height: 340px;
+    }
+
+    .about-copy {
+        text-align: center;
+    }
+
+    .about-copy h2 {
+        margin-inline: auto;
+    }
+
+    .product-grid,
+    .benefit-grid,
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image img {
+        height: 290px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+    }
+
+    .final-cta {
+        padding: 60px 0;
+    }
+}
+
+/* 14. VERY SMALL MOBILE SCREENS */
+@media (max-width: 380px) {
+    .logo {
+        font-size: 26px;
+    }
+
+    .nav-links {
+        gap: 8px 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .button {
+        width: 100%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
